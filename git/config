@@ -1,0 +1,34 @@
+[user]
+  email = roman_shaposhnikov_pub@mail.ru
+  name = roman-shaposhnikov
+[init]
+  defaultBranch = main
+[credential]
+  helper = cache
+[filter "lfs"]
+  process = git-lfs filter-process
+  required = true
+  clean = git-lfs clean -- %f
+  smudge = git-lfs smudge -- %f
+[core]
+  autocrlf = false
+  safecrlf = warn
+  quotepath = off
+[alias]
+  a = add
+  c = commit
+  ca = commit -a
+  s = status
+  ss = status -s
+  ch = checkout
+  b = branch
+  pop = stash pop
+  l = log
+  h = log --pretty=format:\"%h  [%ad]  %d <%an> \n\n         %s \n\n\" --graph --date=iso-local
+  type = cat-file -t
+  dump = cat-file -p
+[http]
+  postBuffer = 1048576000
+  sslBackend = gnutls
+[https]
+  postBuffer = 1048576000
